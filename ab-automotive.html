@@ -19,6 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="alive.css">
     <script src="alive.js"></script>
+    <script src="enquiry.js" defer></script>
 </head>
 <body class="alive brand-ab">
 
@@ -221,8 +222,46 @@
         <div class="container">
             <div class="section-title">
                 <h2>Get in Touch</h2>
-                <p>Pop in, call us, or find us on the map</p>
+                <p>Send us an enquiry, give us a call, or pop in</p>
             </div>
+            <form class="enquiry-form" id="enquiryForm" action="/api/enquiry" method="post" novalidate>
+                <div class="enquiry-head">
+                    <h3>Send us an enquiry</h3>
+                    <p>Tell us what you need and we'll get back to you, usually the same working day.</p>
+                </div>
+                <input type="hidden" name="brand" value="AB Automotive">
+                <div class="enquiry-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <div class="enquiry-grid">
+                    <label class="field"><span>Your name *</span><input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+                    <label class="field"><span>Phone *</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+                    <label class="field"><span>Email *</span><input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+                    <label class="field"><span>What's it about? *</span>
+                        <select name="topic" required>
+                            <option value="van-sales">Buying a van</option>
+                            <option value="part-ex">Selling or part-exchanging a van</option>
+                            <option value="servicing" selected>Servicing or repairs</option>
+                            <option value="wet-belt">Wet belt replacement</option>
+                            <option value="bodywork">Bodywork (AB Automotive)</option>
+                            <option value="horse-box">Horse box</option>
+                            <option value="other">Something else</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Vehicle registration <em>(optional)</em></span><input type="text" name="reg" maxlength="12" autocapitalize="characters" placeholder="e.g. AB12 CDE"></label>
+                    <fieldset class="field">
+                        <span>Best way to reach you</span>
+                        <div class="enquiry-choice">
+                            <label><input type="radio" name="contact_by" value="phone" checked> Phone</label>
+                            <label><input type="radio" name="contact_by" value="email"> Email</label>
+                        </div>
+                    </fieldset>
+                    <label class="field field-wide"><span>Your message *</span><textarea name="message" rows="5" required maxlength="3000" placeholder="Which van you're interested in, what's wrong with your vehicle, when suits you..."></textarea></label>
+                </div>
+                <div class="enquiry-foot">
+                    <p class="enquiry-note">We only use your details to reply to this enquiry. See our <a href="privacy-policy.html">privacy policy</a>.</p>
+                    <button type="submit" class="btn-primary">Send enquiry</button>
+                </div>
+                <p class="enquiry-status" role="status" aria-live="polite"></p>
+            </form>
             <div class="contact-grid">
                 <div class="contact-info">
                     <div class="contact-item reveal reveal-delay-1">
