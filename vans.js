@@ -113,8 +113,8 @@
                 grid.innerHTML = '<div class="vans-placeholder">' +
                     '<div class="service-icon" style="margin-bottom:16px;"><img src="icons/van-sales.svg" alt="Vans"></div>' +
                     '<h3>New Stock Coming Soon</h3>' +
-                    '<p>Give us a call to find out what\'s currently available.</p>' +
-                    '<a href="tel:01235376044" class="btn-primary">Call 01235 376044</a></div>';
+                    '<p>Send us an enquiry to find out what\'s currently available.</p>' +
+                    '<a href="#enquire" class="btn-primary">Enquire Now</a></div>';
                 return;
             }
             var html = '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px;">';
@@ -144,7 +144,7 @@
                         '<div style="font-size:26px;font-weight:800;background:linear-gradient(135deg,#0891b2,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;">£' + Number(v.price).toLocaleString() + '</div>' +
                         (v.description ? '<p style="color:#64748b;font-size:13px;line-height:1.6;">' + v.description + '</p>' : '') +
                     '</div>' +
-                    '<div style="padding:0 24px 20px;"><a href="tel:01235376044" class="btn-primary" style="display:block;text-align:center;font-size:14px;padding:12px;">Call About This Van</a></div>' +
+                    '<div style="padding:0 24px 20px;"><a href="#enquire" class="btn-primary" data-enquire-van="' + encodeURIComponent((v.year ? v.year + ' ' : '') + v.make + ' ' + v.model + (v.price ? ' (£' + Number(v.price).toLocaleString() + ')' : '')) + '" style="display:block;text-align:center;font-size:14px;padding:12px;">Enquire About This Van</a></div>' +
                 '</div>';
             });
             html += '</div>';
@@ -182,8 +182,8 @@
             grid.innerHTML = '<div class="vans-placeholder">' +
                 '<div class="service-icon" style="margin-bottom:16px;"><img src="icons/van-sales.svg" alt="Vans"></div>' +
                 '<h3>New Stock Coming Soon</h3>' +
-                '<p>Give us a call to find out what\'s currently available.</p>' +
-                '<a href="tel:01235376044" class="btn-primary">Call 01235 376044</a></div>';
+                '<p>Send us an enquiry to find out what\'s currently available.</p>' +
+                '<a href="#enquire" class="btn-primary">Enquire Now</a></div>';
         }
     }
     loadVans();
