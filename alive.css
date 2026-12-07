@@ -429,3 +429,67 @@ body.alive .blog-article, body.alive article.glass-card { line-height: 1.75; }
     html.alive-js body.alive .reveal, html.alive-js body.alive .reveal-fade { opacity: 1; transform: none; transition: none; }
     .brand-curtain { transition: none; }
 }
+
+/* ═══════════════════ Enquiry form (home + AB Automotive) ═══════════════════ */
+.enquiry-form {
+    margin: 0 auto 48px;
+    padding: clamp(22px, 4vw, 40px) !important;
+    max-width: 980px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--ov-line);
+    border-radius: 24px;
+    box-shadow: var(--ov-shadow);
+    position: relative;
+}
+.enquiry-form::before {
+    /* the same blue-to-lime edge as the cards, along the top */
+    content: '';
+    position: absolute;
+    left: 24px; right: 24px; top: -1px;
+    height: 3px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--ov-sky), var(--ov-royal) 55%, var(--ov-lime));
+}
+.enquiry-head h3 { font-family: var(--display); font-size: clamp(20px, 2.6vw, 28px); margin: 0 0 6px; color: var(--ov-ink); }
+.enquiry-head p { margin: 0 0 22px; color: var(--ov-muted) !important; }
+.enquiry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+.enquiry-form .field { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.enquiry-form .field-wide { grid-column: 1 / -1; }
+.enquiry-form .field > span { font-size: 14px; font-weight: 600; color: var(--ov-ink); }
+.enquiry-form .field em { font-style: normal; font-weight: 400; color: var(--ov-muted); }
+.enquiry-form :is(input[type="text"], input[type="tel"], input[type="email"], select, textarea) {
+    width: 100%;
+    font: inherit;
+    font-size: 16px; /* stops phones zooming in */
+    color: var(--ov-ink);
+    background: #fff;
+    border: 1.5px solid var(--ov-line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.enquiry-form textarea { resize: vertical; min-height: 120px; }
+.enquiry-form :is(input, select, textarea):focus {
+    outline: none;
+    border-color: var(--accent, var(--ov-sky));
+    box-shadow: 0 0 0 4px rgba(0, 150, 248, 0.15);
+}
+.enquiry-form .has-error :is(input, select, textarea) { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.10); }
+.enquiry-choice { display: flex; gap: 20px; padding: 10px 0; }
+.enquiry-choice label { display: flex; align-items: center; gap: 8px; font-size: 15px; color: var(--ov-text); cursor: pointer; }
+.enquiry-choice input { accent-color: var(--ov-royal); width: 18px; height: 18px; }
+.enquiry-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 22px; flex-wrap: wrap; }
+.enquiry-note { margin: 0; font-size: 13px; color: var(--ov-muted) !important; max-width: 520px; }
+.enquiry-note a { color: var(--ov-royal); }
+.enquiry-foot .btn-primary { border: 0; cursor: pointer; font: inherit; font-weight: 700; padding: 15px 34px; border-radius: 999px; }
+.enquiry-foot .btn-primary:disabled { opacity: 0.7; cursor: default; }
+.enquiry-status { margin: 14px 0 0; font-weight: 600; min-height: 1em; }
+.enquiry-status.is-ok { color: var(--ov-lime-deep) !important; }
+.enquiry-status.is-error { color: #dc2626 !important; }
+.enquiry-form.is-sent .enquiry-grid { opacity: 0.5; pointer-events: none; }
+.enquiry-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 700px) {
+    .enquiry-grid { grid-template-columns: 1fr; }
+    .enquiry-foot .btn-primary { width: 100%; }
+}
