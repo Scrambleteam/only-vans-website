@@ -247,7 +247,21 @@
                         </select>
                     </label>
                     <label class="field"><span>Vehicle registration <em>(optional)</em></span><input type="text" name="reg" maxlength="12" autocapitalize="characters" placeholder="e.g. AB12 CDE"></label>
-                    <fieldset class="field">
+                    <label class="field"><span>Where did you find out about us? <em>(optional)</em></span>
+                        <select name="source">
+                            <option value="">Choose one (optional)</option>
+                            <option value="google-search">Google search</option>
+                            <option value="google-maps">Google Maps</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="autotrader">AutoTrader or another van listing site</option>
+                            <option value="recommended">Recommended by someone</option>
+                            <option value="returning">I've used you before</option>
+                            <option value="passing">Drove past</option>
+                            <option value="other">Somewhere else</option>
+                        </select>
+                    </label>
+                    <fieldset class="field field-wide">
                         <span>Best way to reach you</span>
                         <div class="enquiry-choice">
                             <label><input type="radio" name="contact_by" value="phone" checked> Phone</label>

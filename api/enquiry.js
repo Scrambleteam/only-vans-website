@@ -16,6 +16,17 @@ const TOPICS = {
     'horse-box': 'Horse box',
     'other': 'Something else',
 };
+const SOURCES = {
+    'google-search': 'Google search',
+    'google-maps': 'Google Maps',
+    'facebook': 'Facebook',
+    'instagram': 'Instagram',
+    'autotrader': 'AutoTrader or another van listing site',
+    'recommended': 'Recommended by someone',
+    'returning': 'Used us before',
+    'passing': 'Drove past',
+    'other': 'Somewhere else',
+};
 const BRANDS = ['Only Vans', 'AB Automotive'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -72,6 +83,7 @@ module.exports = async function handler(req, res) {
         topic: TOPICS[b.topic] ? b.topic : 'other',
         reg: oneLine(b.reg, 12).toUpperCase(),
         contactBy: b.contact_by === 'email' ? 'Email' : 'Phone',
+        source: SOURCES[b.source] || '',
         message: clean(b.message, 3000),
         brand: BRANDS.includes(b.brand) ? b.brand : 'Only Vans',
         page: oneLine(b.page, 200),
@@ -96,6 +108,7 @@ module.exports = async function handler(req, res) {
         ['Enquiry', topic],
         ['Vehicle reg', e.reg || '—'],
         ['Prefers', e.contactBy],
+        ['Found us via', e.source || 'Not given'],
         ['Sent from', e.brand + (e.page ? ' (' + e.page + ')' : '')],
     ];
     const text = rows.map(([k, v]) => k + ': ' + v).join('\n') + '\n\nMessage:\n' + e.message;
