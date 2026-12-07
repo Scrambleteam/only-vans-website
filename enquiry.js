@@ -2,7 +2,7 @@
    without leaving the page. Without JavaScript the form still posts normally. */
 (function () {
     'use strict';
-    var form = document.getElementById('enquiryForm');
+    var form = document.querySelector('.enquiry-form');
     if (!form) return;
     var status = form.querySelector('.enquiry-status');
     var button = form.querySelector('button[type="submit"]');
@@ -28,6 +28,15 @@
         if (sentFlag[1] === 'sent') say('Thanks, your enquiry has been sent. We\'ll be in touch soon.', 'ok');
         else say('Sorry, that didn\'t send. Please call us on 01235 376044 or email Info@onlyvans4u.com.', 'error');
     }
+
+    // "Enquire about this van" buttons on the stock list pre-fill the form
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-enquire-van]');
+        if (!b) return;
+        var van = decodeURIComponent(b.getAttribute('data-enquire-van') || '');
+        if (form.topic) form.topic.value = 'van-sales';
+        if (form.message && !form.message.value.trim()) form.message.value = "I'm interested in the " + van + '. Is it still available?';
+    });
 
     form.addEventListener('input', function (e) {
         var field = e.target.closest('.field');

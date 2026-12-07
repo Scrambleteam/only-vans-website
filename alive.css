@@ -493,3 +493,39 @@ body.alive .blog-article, body.alive article.glass-card { line-height: 1.75; }
     .enquiry-grid { grid-template-columns: 1fr; }
     .enquiry-foot .btn-primary { width: 100%; }
 }
+
+/* ═══════════════════ Enquire everywhere ═══════════════════ */
+/* Header: Enquire is the blue button, the phone number sits beside it as small text */
+.nav-links a.nav-tel {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ov-muted) !important;
+    letter-spacing: 0.01em;
+}
+.nav-links a.nav-tel::after { display: none; }
+.nav-links a.nav-tel:hover { color: var(--ov-royal) !important; }
+@media (max-width: 1100px) {
+    .nav-links.active a.nav-tel { order: 99; font-size: 14px; }
+}
+
+/* Every Enquire link glides down to the form, which stops clear of the fixed header */
+html { scroll-behavior: smooth; }
+.enquiry-form { scroll-margin-top: 110px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The form at the foot of each page */
+.enquire-section { padding: 70px 0 30px; }
+.enquire-section .enquiry-form { margin-bottom: 30px; }
+
+/* Enquire button inside the address / hours list */
+.contact-item p { margin: 2px 0 10px; }
+body.alive .contact-item a.enquire-inline {
+    display: inline-block;
+    color: #fff !important;
+    -webkit-text-fill-color: #fff;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}

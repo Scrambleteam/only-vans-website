@@ -21,6 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="alive.css">
     <script src="alive.js"></script>
+    <script src="enquiry.js" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -89,8 +90,8 @@
                     <a href="horse-boxes.html">Horse Boxes</a>
                     <a href="racing.html">Racing</a>
                     <a href="blog/index.html">Blog</a>
-                    <a href="index.html#contact">Enquire</a>
-                    <a href="tel:01235376044" class="nav-phone">01235 376044</a>
+                    <a href="tel:01235376044" class="nav-tel">01235 376044</a>
+                    <a href="#enquire" class="nav-phone nav-enquire">Enquire</a>
                 </div>
             </nav>
         </div>
@@ -102,7 +103,7 @@
             <h1>Ford Transit <span>Wet Belt</span> Replacement</h1>
             <p>Protect your engine. Prevent catastrophic failure. Specialist wet belt replacement for Ford Transit 2.0 EcoBlue engines.</p>
             <div class="hero-buttons">
-                <a href="tel:01235376044" class="btn-primary">Book Today — 01235 376044</a>
+                <a href="#enquire" class="btn-primary">Book Today</a>
                 <a href="#what" class="btn-secondary">Learn More</a>
             </div>
         </div>
@@ -136,7 +137,7 @@
                     </ul>
                     <p style="margin-top: 16px; font-size: 14px; color: #64748b;">
                         <strong style="color: #dc2626;">Not sure if yours is affected?</strong><br>
-                        Call us and we'll check for free.
+                        Send us an enquiry and we'll check for free.
                     </p>
                 </div>
             </div>
@@ -275,9 +276,65 @@
     <section class="cta-section">
         <div class="container">
             <h2>Don't Delay — Book Today</h2>
-            <p>Avoid the cost of engine replacement. Call us now to book your wet belt inspection or replacement.</p>
-            <a href="tel:01235376044" class="cta-phone">📞 01235 376044</a>
-            <a href="mailto:Info@onlyvans4u.com" class="btn-primary">Email Us</a>
+            <p>Avoid the cost of engine replacement. Send us an enquiry to book your wet belt inspection or replacement.</p>
+            <a href="#enquire" class="btn-primary">Enquire Now</a>
+        </div>
+    </section>
+
+    <section class="section-white enquire-section">
+        <div class="container">
+            <form class="enquiry-form" id="enquire" action="/api/enquiry" method="post" novalidate>
+                <div class="enquiry-head">
+                    <h3>Send us an enquiry</h3>
+                    <p>Tell us what you need and we'll get back to you, usually the same working day.</p>
+                </div>
+                <input type="hidden" name="brand" value="Only Vans">
+                <div class="enquiry-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                <div class="enquiry-grid">
+                    <label class="field"><span>Your name *</span><input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+                    <label class="field"><span>Phone *</span><input type="tel" name="phone" autocomplete="tel" required maxlength="30"></label>
+                    <label class="field"><span>Email *</span><input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+                    <label class="field"><span>What's it about? *</span>
+                        <select name="topic" required>
+                            <option value="van-sales">Buying a van</option>
+                            <option value="part-ex">Selling or part-exchanging a van</option>
+                            <option value="servicing">Servicing or repairs</option>
+                            <option value="wet-belt" selected>Wet belt replacement</option>
+                            <option value="bodywork">Bodywork (AB Automotive)</option>
+                            <option value="horse-box">Horse box</option>
+                            <option value="other">Something else</option>
+                        </select>
+                    </label>
+                    <label class="field"><span>Vehicle registration <em>(optional)</em></span><input type="text" name="reg" maxlength="12" autocapitalize="characters" placeholder="e.g. AB12 CDE"></label>
+                    <label class="field"><span>Where did you find out about us? <em>(optional)</em></span>
+                        <select name="source">
+                            <option value="">Choose one (optional)</option>
+                            <option value="google-search">Google search</option>
+                            <option value="google-maps">Google Maps</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="autotrader">AutoTrader or another van listing site</option>
+                            <option value="recommended">Recommended by someone</option>
+                            <option value="returning">I've used you before</option>
+                            <option value="passing">Drove past</option>
+                            <option value="other">Somewhere else</option>
+                        </select>
+                    </label>
+                    <fieldset class="field field-wide">
+                        <span>Best way to reach you</span>
+                        <div class="enquiry-choice">
+                            <label><input type="radio" name="contact_by" value="phone" checked> Phone</label>
+                            <label><input type="radio" name="contact_by" value="email"> Email</label>
+                        </div>
+                    </fieldset>
+                    <label class="field field-wide"><span>Your message *</span><textarea name="message" rows="5" required maxlength="3000" placeholder="Which van you're interested in, what's wrong with your vehicle, when suits you..."></textarea></label>
+                </div>
+                <div class="enquiry-foot">
+                    <p class="enquiry-note">We only use your details to reply to this enquiry. See our <a href="privacy-policy.html">privacy policy</a>.</p>
+                    <button type="submit" class="btn-primary">Send enquiry</button>
+                </div>
+                <p class="enquiry-status" role="status" aria-live="polite"></p>
+            </form>
         </div>
     </section>
 
@@ -288,7 +345,7 @@
                     <div class="footer-logo"><img src="images/logo.png" alt="Only Vans"></div>
                     <p style="margin-top: 6px;">Van specialists in Lyford, Oxfordshire</p>
                 </div>
-                <p>&copy; 2025 Only Vans. All rights reserved. | <a href="privacy-policy.html">Privacy</a> | <a href="cookie-policy.html">Cookies</a> | <a href="mailto:Info@onlyvans4u.com">Contact</a></p>
+                <p>&copy; 2025 Only Vans. All rights reserved. | <a href="privacy-policy.html">Privacy</a> | <a href="cookie-policy.html">Cookies</a> | <a href="#enquire">Enquire</a> | <a href="tel:01235376044">01235 376044</a></p>
             </div>
         </div>
     </footer>
