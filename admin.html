@@ -785,7 +785,7 @@
                         <div id="uploadPlaceholder">
                             <div style="margin-bottom:8px;"><img src="icons/camera.svg" alt="" style="width:36px;height:36px;"></div>
                             <p class="upload-text"><strong>Click to upload</strong> or drag photos here</p>
-                            <p class="upload-text" style="font-size:12px; margin-top:4px; color:#94a3b8;">JPG, PNG — max 20MB each — up to 10 photos</p>
+                            <p class="upload-text" style="font-size:12px; margin-top:4px; color:#94a3b8;">JPG, PNG — up to 10 photos (resized automatically)</p>
                         </div>
                     </div>
                     <div class="image-thumbs" id="imageThumbs"></div>
@@ -1217,12 +1217,37 @@
         }
 
         /* ─── Image Upload ─── */
+        // Phone photos are often 5-20MB. Every website visitor downloads them,
+        // which used up the Supabase data allowance, so shrink each photo to
+        // at most 1600px on its longest side (about 200-400KB) before upload.
+        var MAX_PHOTO_PX = 1600;
+        async function shrinkPhoto(file) {
+            try {
+                var bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+                var scale = Math.min(1, MAX_PHOTO_PX / Math.max(bmp.width, bmp.height));
+                var canvas = document.createElement('canvas');
+                canvas.width = Math.round(bmp.width * scale);
+                canvas.height = Math.round(bmp.height * scale);
+                canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+                if (bmp.close) bmp.close();
+                var blob = await new Promise(function(resolve) { canvas.toBlob(resolve, 'image/jpeg', 0.82); });
+                // Keep the original if it was already smaller
+                return blob && blob.size < file.size ? blob : file;
+            } catch (e) {
+                console.warn('Could not shrink photo, uploading original:', e);
+                return file;
+            }
+        }
+
         async function uploadImage(file) {
-            var ext = file.name.split('.').pop().toLowerCase();
+            var upload = await shrinkPhoto(file);
+            var ext = upload === file ? file.name.split('.').pop().toLowerCase() : 'jpg';
             var path = 'vans/' + Date.now() + '-' + Math.random().toString(36).substring(2, 8) + '.' + ext;
 
-            var res = await sb.storage.from(BUCKET).upload(path, file, {
-                cacheControl: '3600',
+            // File names are unique, so browsers can keep photos for a year
+            var res = await sb.storage.from(BUCKET).upload(path, upload, {
+                cacheControl: '31536000',
+                contentType: upload.type || undefined,
                 upsert: false
             });
 
